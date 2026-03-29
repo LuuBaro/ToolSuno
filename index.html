@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUNO CREATOR LUXE | REDEFINED</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --secondary: #3b82f6;
+            --accent: #10b981;
+            --bg: #030712;
+            --card: rgba(17, 24, 39, 0.7);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #e2e8f0;
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Animated Background */
+        .bg-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 0% 0%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+            filter: blur(80px);
+        }
+
+        .glass-panel {
+            background: var(--card);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(139, 92, 246, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .input-luxe {
+            background: rgba(0, 0, 0, 0.3) !important;
+            border: 1px solid rgba(255, 255, 255, 0.05) !important;
+            transition: all 0.2s;
+            color: #f8fafc !important;
+        }
+
+        .input-luxe:focus {
+            border-color: var(--primary) !important;
+            background: rgba(0, 0, 0, 0.4) !important;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.1);
+        }
+
+        .btn-deploy {
+            background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .btn-deploy::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .btn-deploy:hover::after {
+            opacity: 1;
+        }
+
+        .btn-deploy:hover {
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+            transform: scale(1.02);
+        }
+
+        .status-badge {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #c4b5fd;
+        }
+
+        .log-entry {
+            border-left: 2px solid rgba(255, 255, 255, 0.05);
+            padding-left: 12px;
+            margin-bottom: 8px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+        .title-glow {
+            text-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+    </style>
+</head>
+<body class="p-6 md:p-12">
+    <div class="bg-mesh"></div>
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Dashboard Header -->
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-16 gap-4">
+            <div>
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="status-badge">Agentic Engine v2.0</span>
+                    <span class="flex items-center text-[10px] text-accent animate-pulse">
+                        <span class="w-1.5 h-1.5 rounded-full bg-accent mr-1.5"></span>
+                        LIVE CONNECTED
+                    </span>
+                </div>
+                <h1 class="text-5xl font-extrabold tracking-tighter title-glow">
+                    SUNO <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-blue-400 to-cyan-400">LUXE</span>
+                </h1>
+                <p class="text-slate-500 font-light mt-2 max-w-md">Automated account fabrication with GPM-login antidetect orchestration.</p>
+            </div>
+            
+            <div class="flex items-center gap-6 glass-panel px-6 py-4 rounded-2xl">
+                <div class="text-center">
+                    <div id="successCount" class="text-2xl font-bold text-accent">0</div>
+                    <div class="text-[10px] uppercase text-slate-500 tracking-widest font-semibold">Success</div>
+                </div>
+                <div class="w-px h-8 bg-white/5"></div>
+                <div class="text-center">
+                    <div id="failCount" class="text-2xl font-bold text-rose-500">0</div>
+                    <div class="text-[10px] uppercase text-slate-500 tracking-widest font-semibold">Failed</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left Column: Controls -->
+            <aside class="lg:col-span-4 space-y-6">
+                <!-- Config Card -->
+                <div class="glass-panel rounded-3xl p-8">
+                    <h3 class="flex items-center text-sm font-bold uppercase tracking-widest text-slate-400 mb-8">
+                        <i data-lucide="cpu" class="w-4 h-4 mr-3 text-violet-400"></i>
+                        Core Interface
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div class="relative group">
+                            <label class="text-[10px] uppercase font-bold text-slate-500 ml-1 mb-2 block">GPM Local Port</label>
+                            <div class="flex items-center">
+                                <i data-lucide="anchor" class="absolute left-4 w-4 h-4 text-slate-500"></i>
+                                <input type="number" id="gpmPort" value="19991" class="w-full input-luxe rounded-2xl py-4 pl-12 pr-4 text-sm font-mono">
+                            </div>
+                        </div>
+
+                        <div class="relative group">
+                            <label class="text-[10px] uppercase font-bold text-slate-500 ml-1 mb-2 block">Worker Concurrency</label>
+                            <div class="flex items-center">
+                                <i data-lucide="layers" class="absolute left-4 w-4 h-4 text-slate-500"></i>
+                                <select id="concurrency" class="w-full input-luxe rounded-2xl py-4 pl-12 pr-4 text-sm appearance-none">
+                                    <option value="1">Single worker</option>
+                                    <option value="2">2 Concurrent threads</option>
+                                    <option value="5">5 Enterprise threads</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="absolute right-4 w-4 h-4 text-slate-500 pointer-events-none"></i>
+                            </div>
+                        </div>
+
+                        <div class="relative group">
+                            <label class="text-[10px] uppercase font-bold text-slate-500 ml-1 mb-2 block">Omocaptcha API</label>
+                            <div class="flex items-center">
+                                <i data-lucide="shield-check" class="absolute left-4 w-4 h-4 text-slate-500"></i>
+                                <input type="password" id="captchaKey" class="w-full input-luxe rounded-2xl py-4 pl-12 pr-4 text-sm font-mono" value="OMO_SMSKV5HQKRZEHCYK7QQS238QOPBUKMU6SV4CZQO9HNOL1SDI5WPFK0NER5I98W1769965581">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats/Activity Card -->
+                <div id="statusCard" class="glass-panel rounded-3xl p-8 opacity-0 pointer-events-none transition-all duration-700 h-[300px] flex flex-col">
+                    <div class="flex justify-between items-center mb-6">
+                         <h3 class="text-xs font-bold uppercase tracking-widest text-slate-400">Live Telemetry</h3>
+                         <span id="jobProgress" class="text-emerald-400 font-mono text-xs">READY</span>
+                    </div>
+
+                    <div class="w-full bg-white/5 rounded-full h-1.5 mb-8 overflow-hidden">
+                        <div id="progressBar" class="bg-gradient-to-r from-violet-500 to-blue-500 h-full w-0 transition-all duration-500"></div>
+                    </div>
+
+                    <div id="logContainer" class="flex-1 overflow-y-auto text-xs font-mono space-y-1">
+                        <!-- Dynamic Logs -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Column: Workspace -->
+            <main class="lg:col-span-8 flex flex-col gap-6">
+                <!-- Input Panel -->
+                <div class="glass-panel rounded-[2.5rem] p-10 flex-col h-full flex">
+                    <div class="flex justify-between items-center mb-8">
+                        <div>
+                            <h2 class="text-xl font-bold">Input Matrix</h2>
+                            <p class="text-xs text-slate-500 mt-1">Format: EMAIL|PASSWORD|TOKEN|CLIENT|PROXY</p>
+                        </div>
+                        <div class="flex gap-2">
+                             <button id="clearBtn" class="p-3 rounded-xl hover:bg-white/5 transition-colors group">
+                                <i data-lucide="trash-2" class="w-4 h-4 text-slate-500 group-hover:text-rose-500"></i>
+                             </button>
+                             <button class="p-3 rounded-xl hover:bg-white/5 transition-colors group">
+                                <i data-lucide="file-up" class="w-4 h-4 text-slate-500 group-hover:text-blue-500"></i>
+                             </button>
+                        </div>
+                    </div>
+
+                    <textarea id="accountInput" 
+                        class="flex-1 w-full input-luxe rounded-3xl p-8 font-mono text-sm leading-relaxed resize-none mb-8"
+                        placeholder="Paste your source data here..."></textarea>
+
+                    <div class="flex gap-4">
+                        <button id="startButton" class="btn-deploy flex-1 py-6 rounded-[1.5rem] text-white font-bold text-lg flex items-center justify-center gap-3">
+                            <i data-lucide="terminal" class="w-6 h-6"></i>
+                            EXECUTE PROTOCOL
+                        </button>
+                        <button id="stopButton" class="hidden bg-rose-500/10 border border-rose-500/30 hover:bg-rose-500/20 text-rose-500 font-bold px-8 rounded-[1.5rem] transition-all">
+                            STOP
+                        </button>
+                    </div>
+                </div>
+            </main>
+
+        </div>
+
+        <footer class="mt-16 text-center text-slate-600 text-[10px] uppercase tracking-widest font-medium">
+            &copy; 2026 SUNO CREATOR LUXE EDITION &bull; SYSTEM ONLINE
+        </footer>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        gsap.from("header", { opacity: 0, y: -30, duration: 1, ease: "power4.out" });
+        gsap.from("aside", { opacity: 0, x: -30, duration: 1, delay: 0.2, ease: "power4.out" });
+        gsap.from("main", { opacity: 0, x: 30, duration: 1, delay: 0.2, ease: "power4.out" });
+
+        const startBtn = document.getElementById('startButton');
+        const stopBtn = document.getElementById('stopButton');
+        const inputArea = document.getElementById('accountInput');
+        const gpmPortInput = document.getElementById('gpmPort');
+        const concurrencySelect = document.getElementById('concurrency');
+        const statusCard = document.getElementById('statusCard');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('jobProgress');
+        const logContainer = document.getElementById('logContainer');
+        const successCounter = document.getElementById('successCount');
+        const failCounter = document.getElementById('failCount');
+        const clearBtn = document.getElementById('clearBtn');
+
+        let activeJobId = null;
+
+        clearBtn.onclick = () => { inputArea.value = ''; };
+
+        startBtn.addEventListener('click', async () => {
+            const input = inputArea.value.trim();
+            if (!input) return alert('Input Matrix Empty');
+
+            startBtn.disabled = true;
+            startBtn.innerHTML = `<i data-lucide="loader-2" class="w-6 h-6 animate-spin"></i> INITIALIZING...`;
+            stopBtn.classList.remove('hidden');
+            lucide.createIcons();
+
+            statusCard.style.opacity = '1';
+            statusCard.style.pointerEvents = 'auto';
+
+            try {
+                const response = await fetch('http://localhost:3001/api/start', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        input,
+                        gpmPort: gpmPortInput.value,
+                        concurrency: parseInt(concurrencySelect.value)
+                    })
+                });
+
+                const data = await response.json();
+                activeJobId = data.jobId;
+                pollStatus();
+                addLog('Matrix verified. Spawning workers.', 'success');
+            } catch (err) {
+                alert('Backend Offline');
+                startBtn.disabled = false;
+                startBtn.innerHTML = `<i data-lucide="terminal" class="w-6 h-6"></i> EXECUTE PROTOCOL`;
+            }
+        });
+
+        async function pollStatus() {
+            if (!activeJobId) return;
+
+            const poll = setInterval(async () => {
+                const res = await fetch(`http://localhost:3001/api/jobs/${activeJobId}`);
+                const job = await res.json();
+
+                const progress = (job.completed / job.total) * 100;
+                progressBar.style.width = `${progress}%`;
+                progressText.innerText = `${job.completed}/${job.total} PROCESSORS`;
+
+                const successes = job.results.filter(r => r.status === 'success');
+                const fails = job.results.filter(r => r.status === 'failed');
+                
+                // Animate counts
+                if (successCounter.innerText != successes.length) {
+                    gsap.from(successCounter, { scale: 1.5, color: "#fff", duration: 0.3 });
+                    successCounter.innerText = successes.length;
+                }
+                if (failCounter.innerText != fails.length) {
+                    gsap.from(failCounter, { scale: 1.5, color: "#fff", duration: 0.3 });
+                    failCounter.innerText = fails.length;
+                }
+
+                job.results.forEach(res => {
+                    const logId = `log-${res.mail}`;
+                    if (!document.getElementById(logId)) {
+                        const reasonStr = res.status === 'failed' ? ` (${res.reason})` : '';
+                        addLog(`${res.status === 'success' ? '✓' : '✗'} [${res.mail}] -> ${res.status === 'success' ? 'UPLOADED' : 'ABORTED'}${reasonStr}`, res.status, logId);
+                    }
+                });
+
+                if (job.status === 'stopped') {
+                    clearInterval(poll);
+                    addLog('PROTOCOL ABORTED DUE TO FAILURE.', 'failed');
+                    resetUI();
+                }
+
+                if (job.status === 'finished') {
+                    clearInterval(poll);
+                    addLog('PROTOCOL TERMINATED. RESULTS DOWNLOADABLE.', 'success');
+                    resetUI();
+                }
+            }, 1500);
+        }
+
+        stopBtn.addEventListener('click', async () => {
+            if (!activeJobId) return;
+            await fetch(`http://localhost:3001/api/stop/${activeJobId}`, { method: 'POST' });
+            addLog('INTERRUPT SIGNAL SENT.', 'failed');
+        });
+
+        function resetUI() {
+            startBtn.disabled = false;
+            startBtn.innerHTML = `<i data-lucide="terminal" class="w-6 h-6"></i> EXECUTE PROTOCOL`;
+            stopBtn.classList.add('hidden');
+            lucide.createIcons();
+        }
+
+        function addLog(msg, type, id = null) {
+            const div = document.createElement('div');
+            if (id) div.id = id;
+            div.className = `log-entry ${type === 'success' ? 'text-accent' : type === 'failed' ? 'text-rose-500' : 'text-slate-500'}`;
+            div.innerHTML = `[${new Date().toLocaleTimeString()}] ${msg}`;
+            logContainer.prepend(div);
+        }
+    </script>
+</body>
+</html>
